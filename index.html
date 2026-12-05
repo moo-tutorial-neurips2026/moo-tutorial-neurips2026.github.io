@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Objective Optimization for Modern Machine Learning · NeurIPS 2026 Tutorial</title>
+<meta name="description" content="NeurIPS 2026 tutorial on multi-objective optimization for modern machine learning: foundations, recent advances, and emerging applications. Monday, December 7, 2026, Sydney.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #24143A;   /* deck: nmDeep    */
+    --mid: #5A3A86;    /* deck: nmMid     */
+    --purple: #6A458E; /* deck: nmPurple  */
+    --lav: #9370B0;    /* deck: nmLavender*/
+    --lavlight: #C9B5DC;
+    --tint: #F4F0F9;
+    --ink: #2F3338;
+    --grey: #5F646B;
+    --amber: #E3A23B;
+    --amber-dark: #8F5B0E;
+    --teal: #12807A;
+    --line: #E4DCEE;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; font-family: 'Fira Sans', 'Helvetica Neue', Arial, sans-serif; color: var(--ink); background: #FFFFFF; line-height: 1.6; font-size: 17px; }
+  a { color: var(--purple); }
+  a:hover { color: var(--deep); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* navigation */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(36, 20, 58, 0.97); }
+  nav .wrap { display: flex; align-items: center; gap: 22px; height: 56px; overflow-x: auto; }
+  nav .brand { color: #FFFFFF; font-weight: 700; text-decoration: none; white-space: nowrap; margin-right: auto; }
+  nav a.link { color: var(--lavlight); text-decoration: none; font-weight: 500; white-space: nowrap; font-size: 15px; }
+  nav a.link:hover { color: #FFFFFF; }
+
+  /* hero */
+  header.hero { background: linear-gradient(rgba(36, 20, 58, 0.62), rgba(36, 20, 58, 0.62)), var(--deep) url("assets/img/art-pareto.png") center 62% / cover no-repeat; color: #FFFFFF; text-align: center; padding: 56px 0 64px; }
+  .hero img.neurips { height: 58px; width: auto; }
+  .hero .kicker { margin: 14px 0 0; color: var(--lavlight); font-weight: 600; letter-spacing: 0.12em; font-size: 16px; }
+  .hero h1 { margin: 14px auto 0; max-width: 900px; font-size: clamp(32px, 5.2vw, 56px); line-height: 1.08; font-weight: 800; }
+  .hero .subtitle { margin: 12px 0 0; color: var(--amber); font-size: clamp(19px, 2.4vw, 26px); font-weight: 500; }
+  .hero .when { margin: 26px 0 0; font-size: clamp(17px, 2vw, 21px); font-weight: 600; }
+  .hero .where { margin: 2px 0 0; color: var(--lavlight); font-size: clamp(16px, 1.8vw, 19px); }
+  .buttons { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 16px; }
+  .btn.primary { background: var(--amber); color: var(--deep); }
+  .btn.primary:hover { background: #F0B95D; color: var(--deep); }
+  .btn.ghost { border: 1.5px solid var(--lavlight); color: #FFFFFF; }
+  .btn.ghost:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+
+  /* sections */
+  section { padding: 60px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  h2 { margin: 0 0 20px; font-size: 32px; line-height: 1.2; color: var(--purple); font-weight: 800; }
+  h3 { margin: 0; font-size: 20px; line-height: 1.3; }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 19px; }
+  ul.topics { margin: 6px 0 0; padding-left: 22px; }
+  ul.topics li { margin: 4px 0; }
+
+  /* schedule */
+  .table-box { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; }
+  th, td { text-align: left; padding: 13px 16px; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { background: var(--tint); color: var(--purple); font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
+  tr:last-child td { border-bottom: none; }
+  td.time { white-space: nowrap; font-weight: 600; color: var(--deep); }
+  td .part { color: var(--purple); font-weight: 700; }
+  tr.break td { background: #FCF6EA; color: var(--amber-dark); }
+  .slides-link { white-space: nowrap; font-weight: 600; }
+  .slides-soon { white-space: nowrap; color: var(--grey); }
+  .note { color: var(--grey); font-size: 15px; margin-top: 12px; }
+
+  /* people */
+  .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 22px; }
+  .person { display: flex; gap: 18px; align-items: flex-start; background: var(--tint); border-radius: 14px; padding: 20px; }
+  .person img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; flex: none; border: 3px solid var(--amber); }
+  .person.lead img { border-color: #45C4B0; }
+  .person.panel img { border-color: var(--lavlight); }
+  .person .aff { color: var(--grey); font-size: 15px; margin-top: 2px; }
+  .person .role { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--amber-dark); }
+  .person .role .lead-tag { color: var(--teal); }
+  .person .bio { margin-top: 10px; font-size: 15px; line-height: 1.55; }
+  .person .links { margin-top: 8px; font-size: 15px; font-weight: 600; }
+
+  /* tutorial paper */
+  .paper { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 30px; align-items: start; }
+  .card { background: var(--tint); border-radius: 14px; padding: 22px; }
+  .card ol { margin: 8px 0 0; padding-left: 22px; }
+  .card li { margin: 3px 0; }
+  @media (max-width: 760px) { .paper { grid-template-columns: 1fr; } }
+
+  /* footer */
+  footer { background: var(--deep); color: var(--lavlight); padding: 40px 0 34px; text-align: center; font-size: 15px; }
+  .logos { display: flex; gap: 30px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 26px; }
+  .logos img { display: block; width: auto; }
+  footer a { color: #FFFFFF; }
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">MOO for Modern ML · NeurIPS 2026</a>
+    <a class="link" href="#overview">Overview</a>
+    <a class="link" href="#schedule">Schedule &amp; slides</a>
+    <a class="link" href="#speakers">Speakers</a>
+    <a class="link" href="#panel">Panel</a>
+    <a class="link" href="#paper">Tutorial paper</a>
+    <a class="link" href="https://neurips.cc/virtual/2026/loc/sydney/137734">Virtual session</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <img class="neurips" src="assets/logos/neurips-logo-white.png" alt="NeurIPS">
+    <p class="kicker">NeurIPS 2026 Tutorial · Sydney</p>
+    <h1>Multi-Objective Optimization for Modern Machine Learning</h1>
+    <p class="subtitle">Foundations, Recent Advances, and Emerging Applications</p>
+    <p class="when">Monday, December 7, 2026 · 9:00 AM – 12:00 PM AEDT</p>
+    <p class="where">Pyrmont Theatre · International Convention Centre Sydney</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://moo-tutorial.github.io/">Read the tutorial paper</a>
+      <a class="btn ghost" href="#schedule">Schedule &amp; slides</a>
+      <a class="btn ghost" href="https://neurips.cc/virtual/2026/loc/sydney/137734">NeurIPS virtual session</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <div class="wrap">
+    <h2>Overview</h2>
+    <p class="lead">Machine learning systems are increasingly asked to satisfy several, often competing, objectives at once: accuracy and fairness, helpfulness and safety, many tasks sharing one model, or many clients sharing one federated model.</p>
+    <p>A hand-tuned weighted sum of losses is the usual answer, but the weights are costly to tune, hide the trade-off being made, and cannot reach every Pareto-optimal solution. Multi-objective optimization (MOO) instead treats the objectives as a vector and looks for Pareto-optimal trade-offs directly. This tutorial gives a broad NeurIPS audience the foundations of MOO and a tour of recent advances, covering:</p>
+    <ul class="topics">
+      <li>Pareto optimality, scalarization and gradient-based methods such as MGDA, with acceleration and low-complexity techniques</li>
+      <li>Distributed and federated multi-objective optimization</li>
+      <li>Multi-objective bilevel optimization</li>
+      <li>Multi-objective reinforcement learning</li>
+      <li>Applications in AI and machine learning, from recommender systems to LLM unlearning</li>
+    </ul>
+    <p>The tutorial closes with a panel discussion on challenges, opportunities and future directions. Everything presented, and more, is in the companion <a href="https://moo-tutorial.github.io/">online tutorial paper</a>.</p>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <h2>Schedule &amp; slides</h2>
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr><th scope="col">Time (AEDT)</th><th scope="col">Session</th><th scope="col">Presenter</th><th scope="col">Slides</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time">9:00 – 9:05</td>
+            <td>Introduction and opening remarks</td>
+            <td>Jia (Kevin) Liu</td>
+            <td data-slides="intro"></td>
+          </tr>
+          <tr>
+            <td class="time">9:05 – 9:30</td>
+            <td><span class="part">Part I</span> · Gradient-based methods for MOO in machine learning, and acceleration and low-complexity techniques</td>
+            <td>Lisha Chen</td>
+            <td data-slides="I-II" rowspan="2"></td>
+          </tr>
+          <tr>
+            <td class="time">9:30 – 10:00</td>
+            <td><span class="part">Part II</span> · Distributed multi-objective optimization</td>
+            <td>Lisha Chen</td>
+          </tr>
+          <tr class="break">
+            <td class="time">10:00 – 10:10</td>
+            <td colspan="3">Break</td>
+          </tr>
+          <tr>
+            <td class="time">10:10 – 10:45</td>
+            <td><span class="part">Part III</span> · Multi-objective bilevel optimization (MOBL)</td>
+            <td>Jia (Kevin) Liu</td>
+            <td data-slides="III-IV" rowspan="2"></td>
+          </tr>
+          <tr>
+            <td class="time">10:45 – 11:10</td>
+            <td><span class="part">Part IV</span> · Multi-objective reinforcement learning (MORL)</td>
+            <td>Jia (Kevin) Liu</td>
+          </tr>
+          <tr class="break">
+            <td class="time">11:10 – 11:20</td>
+            <td colspan="3">Break</td>
+          </tr>
+          <tr>
+            <td class="time">11:20 – 11:45</td>
+            <td><span class="part">Part V</span> · Applications of MOO in AI and machine learning</td>
+            <td>Chaosheng Dong</td>
+            <td data-slides="V"></td>
+          </tr>
+          <tr>
+            <td class="time">11:45 – 12:00</td>
+            <td>Panel discussion: challenges, opportunities and future directions</td>
+            <td>Tianyi Chen, Kaiyi Ji<br>Moderator: Jia (Kevin) Liu</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">All times are Australian Eastern Daylight Time (UTC+11). Slides will be posted here as they become available. Registered attendees can also follow the tutorial in the <a href="https://neurips.cc/virtual/2026/loc/sydney/137734">NeurIPS 2026 virtual session</a>.</p>
+  </div>
+</section>
+
+<section id="speakers">
+  <div class="wrap">
+    <h2>Speakers</h2>
+    <div class="people">
+      <article class="person lead">
+        <img src="assets/img/photo-liu.jpg" alt="Jia (Kevin) Liu">
+        <div>
+          <h3>Jia (Kevin) Liu</h3>
+          <div class="aff">The Ohio State University</div>
+          <div class="role"><span class="lead-tag">Lead organizer</span> · Parts III and IV</div>
+          <p class="bio">Jia (Kevin) Liu is an Associate Professor of Electrical and Computer Engineering at The Ohio State University and Managing Director of the NSF AI Institute for Future Edge Networks and Distributed Intelligence (AI-EDGE); he is also an Amazon Scholar. His research spans theoretical machine learning, stochastic network optimization and control, and performance analysis for data analytics infrastructure and cyber-physical systems. He received his Ph.D. from Virginia Tech in 2010, and his honors include an NSF CAREER Award, a DARPA Young Faculty Award, a Google Faculty Research Award, and IEEE INFOCOM Best Paper Awards in 2016 and 2019.</p>
+          <div class="links"><a href="https://kevinliu-osu.github.io/">Homepage</a></div>
+        </div>
+      </article>
+      <article class="person">
+        <img src="assets/img/photo-dong.jpg" alt="Chaosheng Dong">
+        <div>
+          <h3>Chaosheng Dong</h3>
+          <div class="aff">Pinterest</div>
+          <div class="role">Part V</div>
+          <p class="bio">Chaosheng Dong is an Engineering Manager in Machine Learning at Pinterest, and previously worked at Amazon as an Applied Scientist in machine learning. He received his Ph.D. in Operations Research from the University of Pittsburgh in 2020. His work spans multi-objective learning, learning to rank and inverse optimization, and he was runner-up in the best theoretical paper competition at the 2020 INFORMS Workshop on Data Mining and Decision Analytics.</p>
+          <div class="links"><a href="https://chaoshengdong.github.io/">Homepage</a></div>
+        </div>
+      </article>
+      <article class="person">
+        <img src="assets/img/photo-chen.jpg" alt="Lisha Chen">
+        <div>
+          <h3>Lisha Chen</h3>
+          <div class="aff">University of Rochester</div>
+          <div class="role">Parts I and II</div>
+          <p class="bio">Lisha Chen is an Assistant Professor in the Department of Electrical and Computer Engineering and the Goergen Institute for Data Science and Artificial Intelligence at the University of Rochester. Her research spans machine learning, optimization, and statistical signal and image processing, with a current focus on the theory and applications of multi-objective and multi-level optimization and learning. She received her Ph.D. from Rensselaer Polytechnic Institute, and her honors include IEEE Signal Processing Society scholarships and RPI&rsquo;s Founders Award of Excellence.</p>
+          <div class="links"><a href="https://lisha-chen.github.io/www/index.html">Homepage</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="panel">
+  <div class="wrap">
+    <h2>Panel discussion</h2>
+    <p>The tutorial ends with a 15-minute panel on the challenges, opportunities and important future directions of multi-objective optimization for machine learning, moderated by Jia (Kevin) Liu.</p>
+    <div class="people">
+      <article class="person panel">
+        <img src="assets/img/photo-tchen.jpg" alt="Tianyi Chen">
+        <div>
+          <h3>Tianyi Chen</h3>
+          <div class="aff">Cornell University</div>
+          <div class="role">Panelist · Tutorial paper contributor</div>
+          <p class="bio">Tianyi Chen is an Associate Professor in the Department of Electrical and Computer Engineering at Cornell Tech and Cornell University; before Cornell, he was on the faculty of Rensselaer Polytechnic Institute. His current research focuses on large language models and AI hardware and systems, including multi-objective LLM fine-tuning and alignment. He received his Ph.D. from the University of Minnesota, and his honors include the IEEE Signal Processing Society Best PhD Dissertation Award, an NSF CAREER Award, an Amazon Research Award and an IEEE SPS Young Author Best Paper Award.</p>
+          <div class="links"><a href="https://chen.tech.cornell.edu/">Homepage</a></div>
+        </div>
+      </article>
+      <article class="person panel">
+        <img src="assets/img/photo-kji.jpg" alt="Kaiyi Ji">
+        <div>
+          <h3>Kaiyi Ji</h3>
+          <div class="aff">University at Buffalo</div>
+          <div class="role">Panelist · Tutorial paper contributor</div>
+          <p class="bio">Kaiyi Ji is an Assistant Professor in the Department of Computer Science and Engineering at the University at Buffalo, SUNY. His research develops principled and scalable optimization methods for machine learning, with a focus on large language models, agents and robots. He received his Ph.D. in Electrical and Computer Engineering from The Ohio State University and was a postdoctoral researcher at the University of Michigan; his honors include an NSF CAREER Award (2025) and UB&rsquo;s Exceptional Scholar Award for Young Investigators.</p>
+          <div class="links"><a href="https://jikaiyi.github.io/">Homepage</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="paper">
+  <div class="wrap">
+    <h2>Tutorial paper</h2>
+    <div class="paper">
+      <div>
+        <p>The tutorial comes with an online tutorial paper that goes deeper than the talks, with formulations, algorithms, guarantees and references for every part. It is a living document, and corrections and contributions are welcome.</p>
+        <p><a class="btn primary" href="https://moo-tutorial.github.io/">moo-tutorial.github.io</a></p>
+        <p class="note">Authors: Liuyuan Jiang, Zhen Qin, Peiyao Xiao, Zhiyao Zhang, Lisha Chen, Tianyi Chen, Chaosheng Dong, Kaiyi Ji and Jia (Kevin) Liu.</p>
+      </div>
+      <div class="card">
+        <h3>Chapters</h3>
+        <ol>
+          <li><a href="https://moo-tutorial.github.io/foundations.html">Foundations and methods of MOO</a></li>
+          <li><a href="https://moo-tutorial.github.io/efficiency.html">MOO efficiency and scalability</a></li>
+          <li><a href="https://moo-tutorial.github.io/distributed.html">Distributed multi-objective optimization</a></li>
+          <li><a href="https://moo-tutorial.github.io/bilevel.html">Multi-objective bilevel optimization</a></li>
+          <li><a href="https://moo-tutorial.github.io/applications.html">Applications, including multi-objective RL</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logos" aria-label="Affiliations">
+      <img src="assets/logos/logo-osu-white.png" alt="The Ohio State University" style="height: 30px">
+      <img src="assets/logos/logo-pinterest-white.png" alt="Pinterest" style="height: 26px">
+      <img src="assets/logos/logo-rochester-white.png" alt="University of Rochester" style="height: 32px">
+      <img src="assets/logos/logo-cornell-white.png" alt="Cornell University" style="height: 34px">
+      <img src="assets/logos/logo-buffalo-white.png" alt="University at Buffalo" style="height: 32px">
+      <img src="assets/logos/logo-ai-edge-white.png" alt="AI-EDGE Institute" style="height: 22px">
+    </div>
+    <p>Questions about the tutorial? Contact <a href="mailto:liu@ece.osu.edu">liu@ece.osu.edu</a>.</p>
+    <p>NeurIPS 2026 Tutorial · Sydney, Australia · <a href="https://neurips.cc/virtual/2026/loc/sydney/137734">NeurIPS virtual session</a></p>
+  </div>
+</footer>
+
+<script>
+  /* ---------------------------------------------------------------------
+     SLIDES: put each PDF in the slides/ folder, then switch its line to true.
+     Until then the schedule shows "Slides (coming soon)".
+     --------------------------------------------------------------------- */
+  const SLIDES = {
+    "intro":  { ready: false, file: "slides/00-introduction.pdf" },
+    "I-II":   { ready: false, file: "slides/01-parts-I-II.pdf" },
+    "III-IV": { ready: false, file: "slides/02-parts-III-IV.pdf" },
+    "V":      { ready: false, file: "slides/03-part-V.pdf" }
+  };
+  document.querySelectorAll("td[data-slides]").forEach(function (cell) {
+    var s = SLIDES[cell.getAttribute("data-slides")];
+    if (!s) return;
+    if (s.ready) {
+      var a = document.createElement("a");
+      a.href = s.file; a.className = "slides-link"; a.textContent = "Slides (PDF)";
+      cell.appendChild(a);
+    } else {
+      var span = document.createElement("span");
+      span.className = "slides-soon"; span.textContent = "Slides (coming soon)";
+      cell.appendChild(span);
+    }
+  });
+</script>
+</body>
+</html>
