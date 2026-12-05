@@ -76,14 +76,16 @@
 
   /* people */
   .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 22px; }
-  .person { display: flex; gap: 18px; align-items: flex-start; background: var(--tint); border-radius: 14px; padding: 20px; }
-  .person img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; flex: none; border: 3px solid var(--amber); }
+  /* the photo floats left so the text wraps around it and fills the space below it */
+  .person { display: flow-root; background: var(--tint); border-radius: 14px; padding: 20px; }
+  .person img { float: left; width: 100px; height: 100px; margin: 2px 16px 10px 0; border-radius: 50%; object-fit: cover; border: 3px solid var(--amber); }
   .person.lead img { border-color: #45C4B0; }
   .person.panel img { border-color: var(--lavlight); }
   .person .aff { color: var(--grey); font-size: 15px; margin-top: 2px; }
   .person .role { margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--amber-dark); }
   .person .role .lead-tag { color: var(--teal); }
-  .person .bio { margin-top: 10px; font-size: 15px; line-height: 1.55; }
+  .nb { white-space: nowrap; }
+  .person .bio { margin-top: 10px; font-size: 15px; line-height: 1.55; text-align: justify; hyphens: auto; -webkit-hyphens: auto; clear: left; }
   .person .links { margin-top: 8px; font-size: 15px; font-weight: 600; }
 
   /* tutorial paper */
@@ -97,7 +99,7 @@
   footer { background: var(--deep); color: var(--lavlight); padding: 40px 0 34px; text-align: center; font-size: 15px; }
   .logos { display: flex; gap: 30px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 26px; }
   .logos img { display: block; width: auto; }
-  footer a { color: #FFFFFF; }
+  footer a, footer a:hover { color: #FFFFFF; }
 </style>
 </head>
 <body>
@@ -214,7 +216,7 @@
         <div>
           <h3>Jia (Kevin) Liu</h3>
           <div class="aff">The Ohio State University</div>
-          <div class="role"><span class="lead-tag">Lead organizer</span> · Parts III and IV</div>
+          <div class="role"><span class="lead-tag">Lead organizer</span> · <span class="nb">Parts III and IV</span></div>
           <p class="bio">Jia (Kevin) Liu is an Associate Professor of Electrical and Computer Engineering at The Ohio State University and Managing Director of the NSF AI Institute for Future Edge Networks and Distributed Intelligence (AI-EDGE); he is also an Amazon Scholar. His research spans theoretical machine learning, stochastic network optimization and control, and performance analysis for data analytics infrastructure and cyber-physical systems. He received his Ph.D. from Virginia Tech in 2010, and his honors include an NSF CAREER Award, a DARPA Young Faculty Award, a Google Faculty Research Award, and IEEE INFOCOM Best Paper Awards in 2016 and 2019.</p>
           <div class="links"><a href="https://kevinliu-osu.github.io/">Homepage</a></div>
         </div>
@@ -303,7 +305,7 @@
       <img src="assets/logos/logo-osu-white.png" alt="The Ohio State University" style="height: 30px">
       <img src="assets/logos/logo-pinterest-white.png" alt="Pinterest" style="height: 26px">
       <img src="assets/logos/logo-rochester-white.png" alt="University of Rochester" style="height: 32px">
-      <img src="assets/logos/logo-cornell-white.png" alt="Cornell University" style="height: 34px">
+      <img src="assets/logos/logo-cornell-white.png" alt="Cornell University" style="height: 44px">
       <img src="assets/logos/logo-buffalo-white.png" alt="University at Buffalo" style="height: 32px">
       <img src="assets/logos/logo-ai-edge-white.png" alt="AI-EDGE Institute" style="height: 22px">
     </div>
