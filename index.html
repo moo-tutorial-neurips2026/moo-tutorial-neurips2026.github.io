@@ -71,7 +71,6 @@
   td .part { color: var(--purple); font-weight: 700; }
   tr.break td { background: #FCF6EA; color: var(--amber-dark); }
   .slides-link { white-space: nowrap; font-weight: 600; }
-  .slides-soon { white-space: nowrap; color: var(--grey); }
   .note { color: var(--grey); font-size: 15px; margin-top: 12px; }
 
   /* people */
@@ -159,13 +158,13 @@
             <td data-slides="intro"></td>
           </tr>
           <tr>
-            <td class="time">9:05 – 9:30</td>
+            <td class="time">9:05 – 9:50</td>
             <td><span class="part">Part I</span> · Gradient-based methods for MOO in machine learning, and acceleration and low-complexity techniques</td>
             <td>Lisha Chen</td>
             <td data-slides="I-II" rowspan="2"></td>
           </tr>
           <tr>
-            <td class="time">9:30 – 10:00</td>
+            <td class="time">9:50 – 10:00</td>
             <td><span class="part">Part II</span> · Distributed multi-objective optimization</td>
             <td>Lisha Chen</td>
           </tr>
@@ -203,7 +202,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note">All times are Australian Eastern Daylight Time (UTC+11). Slides will be posted here as they become available. Registered attendees can also follow the tutorial in the <a href="https://neurips.cc/virtual/2026/loc/sydney/137734">NeurIPS 2026 virtual session</a>.</p>
+    <p class="note">All times are Australian Eastern Daylight Time (UTC+11). The slides for the introduction and all five parts are linked in the table above. Registered attendees can also follow the tutorial in the <a href="https://neurips.cc/virtual/2026/loc/sydney/137734">NeurIPS 2026 virtual session</a>.</p>
   </div>
 </section>
 
@@ -316,26 +315,21 @@
 
 <script>
   /* ---------------------------------------------------------------------
-     SLIDES: put each PDF in the slides/ folder, then switch its line to true.
-     Until then the schedule shows "Slides (coming soon)".
+     SLIDES: the slide PDFs in the slides/ folder, linked from the schedule.
      --------------------------------------------------------------------- */
   const SLIDES = {
-    "intro":  { ready: false, file: "slides/00-introduction.pdf" },
-    "I-II":   { ready: false, file: "slides/01-parts-I-II.pdf" },
-    "III-IV": { ready: false, file: "slides/02-parts-III-IV.pdf" },
-    "V":      { ready: false, file: "slides/03-part-V.pdf" }
+    "intro":  { ready: true,  file: "slides/NeurIPS2026_MOO_Tutorial_Intro.pdf" },
+    "I-II":   { ready: true,  file: "slides/NeurIPS2026_MOO_Tutorial_Parts_I-II.pdf" },
+    "III-IV": { ready: true,  file: "slides/NeurIPS2026_MOO_Tutorial_Parts_III-IV.pdf" },
+    "V":      { ready: true,  file: "slides/NeurIPS2026_MOO_Tutorial_Part_V.pdf" }
   };
   document.querySelectorAll("td[data-slides]").forEach(function (cell) {
     var s = SLIDES[cell.getAttribute("data-slides")];
     if (!s) return;
     if (s.ready) {
       var a = document.createElement("a");
-      a.href = s.file; a.className = "slides-link"; a.textContent = "Slides (PDF)";
+      a.href = s.file; a.target = "_blank"; a.rel = "noopener"; a.className = "slides-link"; a.textContent = "Slides (PDF)";
       cell.appendChild(a);
-    } else {
-      var span = document.createElement("span");
-      span.className = "slides-soon"; span.textContent = "Slides (coming soon)";
-      cell.appendChild(span);
     }
   });
 </script>

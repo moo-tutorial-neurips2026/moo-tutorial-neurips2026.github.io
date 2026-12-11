@@ -1,6 +1,5 @@
-Put the slide PDFs here, using these names:
-  00-introduction.pdf
-  01-parts-I-II.pdf
-  02-parts-III-IV.pdf
-  03-part-V.pdf
-Then, in index.html, set "ready: true" for that deck in the SLIDES list near the end of the file.
+Slide PDFs linked from the Schedule & Slides table (SLIDES list near the end of index.html):
+  NeurIPS2026_MOO_Tutorial_Intro.pdf
+  NeurIPS2026_MOO_Tutorial_Parts_I-II.pdf
+  NeurIPS2026_MOO_Tutorial_Parts_III-IV.pdf
+  NeurIPS2026_MOO_Tutorial_Part_V.pdf
